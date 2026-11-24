@@ -1006,6 +1006,20 @@ details .details-body { padding: 0.4rem 1.1rem 1rem; }
 .hist-note sup { color: var(--accent-strong); }
 /* 2026 results: a rule between the Repaired / Ranking / Standard column groups */
 .hist-table .grp { border-left: 1px solid var(--line); }
+/* 2026 partial-reference results: system names are row headers, styled like the first-column cells above */
+.hist-table tbody th { white-space: nowrap; font-weight: 500; }
+.hist-table tbody tr:last-child th { border-bottom: 0; }
+.hist-table tbody tr:hover th { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+/* 2026 partial-reference results: the judged share is context for the scores, not a score.
+   A thin meter beside the figure makes a low share visible at a glance; the figure itself
+   stays in text ink, and the track is a lighter step of the fill. */
+.hist-table td.share { color: var(--ink-3); white-space: nowrap; }
+.share-meter {
+  display: inline-block; width: 2.6rem; height: 4px; margin-right: 0.55rem; vertical-align: middle;
+  border-radius: 2px; overflow: hidden;
+  background: color-mix(in srgb, var(--chart-bar) 22%, transparent);
+}
+.share-meter > span { display: block; height: 100%; border-radius: 2px; background: var(--chart-bar); }
 
 /* baselines page: runtime + hardware tables */
 .rt-h { font-size: 1.02rem; margin: 1.9rem 0 0.15rem; }

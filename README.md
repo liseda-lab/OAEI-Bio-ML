@@ -26,7 +26,7 @@ The 2026 datasets are **publicly available** on the Hugging Face Hub as [`OAEI-M
 
 ## Baselines & results
 
-Organiser-run baseline systems (a naive lexical baseline, SapBERT [3], and the BERTMap [2] family) are published before the competition on the [baselines](./BASELINES.md) page, rendered directly from the machine-readable `leaderboard.json`. The final participant results (P/R/F1 and Global Coherence for global alignment, MRR and Hits@k for local ranking) are on the [results](https://liseda-lab.github.io/OAEI-Bio-ML/results/) page; the machine-readable copy is `participant_results.json`.
+Organiser-run baseline systems (a naive lexical baseline, SapBERT [3], and the BERTMap [2] family) are published before the competition on the [baselines](./BASELINES.md) page, rendered directly from the machine-readable `leaderboard.json`. The final participant results (P/R/F1 and Global Coherence for global alignment, MRR and Hits@k for local ranking) are on the [results](https://liseda-lab.github.io/OAEI-Bio-ML/results/) page; the machine-readable copy is `participant_results.json`. Supplementary partial-reference precision and F1 for global alignment are on the same page, with the machine-readable copy in `participant_results_partial.json`.
 
 ## Participate
 

@@ -4,6 +4,10 @@ Notable changes to the OAEI Bio-ML datasets, baselines, and published results ar
 
 ## 2026 edition (first edition)
 
+### 2026-11-24 — Supplementary partial-reference results
+
+**No change to the final results or the official ranking.** The [results page](https://liseda-lab.github.io/OAEI-Bio-ML/results/) has a second table for global alignment, beneath the final results: precision and F1 with the hidden test reference treated as *partial*. A prediction is judged only if its source or its target class occurs in the scored test reference, so predictions about classes the test slice does not mention are neither rewarded nor penalised. Recall is unchanged. Each partial precision is shown with the share of the system's remaining predictions (after the official exclusions) that were judged. The definition is under [evaluation metrics](./evaluation-metrics.md#supplementary-partial-reference-scores), and the machine-readable copy is [`participant_results_partial.json`](./participant_results_partial.json). `participant_results.json` is unchanged.
+
 ### 2026-10-03 — Final results published; CodaBench sync disabled
 
 **Final results.** Evaluation has closed. The [results page](https://liseda-lab.github.io/OAEI-Bio-ML/results/) now shows the final participant results, frozen in [`participant_results.json`](./participant_results.json). For global alignment it gives the macro-averaged and per-pair P/R/F1 against both references, plus organiser-side Global Coherence per pair (ELK on all three pairs, HermiT on NCIT–DOID). For local ranking it gives the CodaBench leaderboard at the close. The global P/R/F1 were computed with the unmodified CodaBench scoring program, which reproduces the public leaderboard exactly. The [system review](./README.md#submissions-system-review) has been completed; the results will be considered final after 6 October 2026.

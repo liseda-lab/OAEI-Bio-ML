@@ -30,6 +30,27 @@ Each system's whole submitted alignment $M$, not only the test slice, is merged 
 
 <small>Note: as coherence-aware precision, recall, and F1 are headline measures, we **only** report those here; both the standard (i.e., unrepaired) and the repaired reference are scored via CodaBench.</small>
 
+### Supplementary: partial-reference scores
+
+The [results page](https://liseda-lab.github.io/OAEI-Bio-ML/results/) also reports precision and F1 with the test reference treated as **partial**, the rule [OAEI DISO](https://diso.oaei-ml.org/evaluation/) uses for its references. The test slice holds about 30% of each reference's mappings and mentions only a small part of each ontology's classes.
+
+The official score first removes the predictions equal to a train or validation mapping and, for the repaired reference, those equal to a test mapping flagged `?`. Let $A$ be the predictions that remain and $R$ the scored test reference. The official precision counts every prediction in $A$ that is not in $R$ as wrong, including a prediction between two classes that $R$ never mentions. The partial score **judges** a prediction only if its source is the source of a mapping in $R$, or its target is the target of one:
+
+$$
+\hat{A} = \{(s, t) \in A : s \in \mathrm{sources}(R) \ \text{or} \ t \in \mathrm{targets}(R)\},
+$$
+
+$$
+\mathrm{Precision}_{partial} = \frac{\vert A \cap R \vert}{\vert \hat{A} \vert}, \qquad
+\mathrm{Recall} = \frac{\vert A \cap R \vert}{\vert R \vert}.
+$$
+
+F1 is the harmonic mean of $\mathrm{Precision}_{partial}$ and recall. Recall is the official recall. For the repaired reference, mappings flagged `?` are not part of $R$, so they make no prediction judged.
+
+Each partial precision is reported with its **judged share**, $\vert \hat{A} \vert / \vert A \vert$. For a single pair, official precision = judged share × partial precision. Predictions that are not judged cost nothing, so a system that predicts widely outside the test slice can reach a high partial precision with a low judged share; read the two together. Macro values are the unweighted mean over the three pairs of each value separately, so the macro judged share is the mean of the three per-pair shares.
+
+These scores are **supplementary**. The official results and ranking are those defined above.
+
 ## Subtrack 2 — Local equivalence ranking
 
 For each source entity, the system ranks a fixed candidate pool best-first. Writing $\mathrm{rank}(q)$ for the 1-based position of the correct target in query $q$'s ranking, over the query set $Q$:

@@ -27,6 +27,7 @@ const jobs = [
   { from: 'baseline_coherence.json', to: 'baseline_coherence.json' },
   { from: 'baseline_runtime.json', to: 'baseline_runtime.json' },
   { from: 'participant_results.json', to: 'participant_results.json' },
+  { from: 'participant_results_partial.json', to: 'participant_results_partial.json' },
   { from: 'results', to: 'results' },
   { from: 'LICENSE', to: 'LICENSE' },
 ];

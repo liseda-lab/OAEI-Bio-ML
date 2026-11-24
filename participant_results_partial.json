@@ -1,0 +1,439 @@
+{
+  "edition": 2026,
+  "status": "supplementary",
+  "computed": "2026-11-16",
+  "note": "Supplementary OAEI Bio-ML 2026 results for global alignment: precision and F1 with the hidden test reference treated as partial (test-slice coverage). They accompany the final results in participant_results.json and do not replace them; the official ranking is unchanged. Systems are matched to that file by `system` and `submission_id`.",
+  "competition": "Track 1 · Subtrack 1 — Global equivalence alignment",
+  "competition_url": "https://www.codabench.org/competitions/17424/",
+  "official_results": "participant_results.json",
+  "coverage": "test-slice",
+  "scoring": "Each submission is prepared as in the official score. It is reduced to distinct source-target pairs: an RDF cell whose own relation is `?` is discarded, and other relation labels are ignored. Predictions equal to a train or valid reference pair are removed and, for the repaired reference, so are predictions equal to a test mapping flagged `?`. A remaining prediction is *judged* only if its source is the source of a scored test mapping or its target is the target of one (for the repaired reference, mappings flagged `?` give no coverage). Partial precision = correct predictions / judged predictions. Recall is the official recall. Partial F1 is the harmonic mean of partial precision and recall. Judged share = judged predictions / remaining predictions, so for a single pair the official precision equals judged share x partial precision. Macro = the unweighted mean over the three pairs of each value separately; the macro judged share is therefore the mean of the three per-pair shares, not the share of the pooled predictions.",
+  "fields": {
+    "partial_precision_<reference>": "correct predictions / judged predictions",
+    "recall_<reference>": "the official recall, as in participant_results.json",
+    "partial_f1_<reference>": "harmonic mean of partial precision and recall",
+    "judged_share_<reference>": "judged predictions / remaining predictions (0-1)",
+    "<reference>": "`repaired` (headline reference) or `standard` (unrepaired reference)"
+  },
+  "pairs": [
+    "NCIT-DOID",
+    "SNOMED-FMA",
+    "SNOMED-NCIT"
+  ],
+  "systems": [
+    {
+      "system": "Matcha-ML",
+      "submission_id": 943641,
+      "macro": {
+        "partial_precision_repaired": 0.982032,
+        "recall_repaired": 0.632327,
+        "partial_f1_repaired": 0.76102,
+        "judged_share_repaired": 0.711386,
+        "partial_precision_standard": 0.977298,
+        "recall_standard": 0.529215,
+        "partial_f1_standard": 0.66958,
+        "judged_share_standard": 0.738949
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.985904,
+          "recall_repaired": 0.766602,
+          "partial_f1_repaired": 0.862532,
+          "judged_share_repaired": 0.529179,
+          "partial_precision_standard": 0.982772,
+          "recall_standard": 0.68994,
+          "partial_f1_standard": 0.810724,
+          "judged_share_standard": 0.544563
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.99187,
+          "recall_repaired": 0.458934,
+          "partial_f1_repaired": 0.627518,
+          "judged_share_repaired": 0.879619,
+          "partial_precision_standard": 0.98463,
+          "recall_standard": 0.300234,
+          "partial_f1_standard": 0.460157,
+          "judged_share_standard": 0.919611
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.968323,
+          "recall_repaired": 0.671445,
+          "partial_f1_repaired": 0.793009,
+          "judged_share_repaired": 0.72536,
+          "partial_precision_standard": 0.964492,
+          "recall_standard": 0.59747,
+          "partial_f1_standard": 0.737861,
+          "judged_share_standard": 0.752673
+        }
+      }
+    },
+    {
+      "system": "MetaMatch",
+      "submission_id": 911101,
+      "macro": {
+        "partial_precision_repaired": 0.968145,
+        "recall_repaired": 0.666689,
+        "partial_f1_repaired": 0.789033,
+        "judged_share_repaired": 0.626903,
+        "partial_precision_standard": 0.962099,
+        "recall_standard": 0.580398,
+        "partial_f1_standard": 0.722762,
+        "judged_share_standard": 0.68666
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.960971,
+          "recall_repaired": 0.714378,
+          "partial_f1_repaired": 0.819527,
+          "judged_share_repaired": 0.624256,
+          "partial_precision_standard": 0.956204,
+          "recall_standard": 0.648158,
+          "partial_f1_standard": 0.772608,
+          "judged_share_standard": 0.642857
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.992453,
+          "recall_repaired": 0.659561,
+          "partial_f1_repaired": 0.792467,
+          "judged_share_repaired": 0.601931,
+          "partial_precision_standard": 0.984959,
+          "recall_standard": 0.556239,
+          "partial_f1_standard": 0.71097,
+          "judged_share_standard": 0.739264
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.95101,
+          "recall_repaired": 0.626127,
+          "partial_f1_repaired": 0.755106,
+          "judged_share_repaired": 0.654522,
+          "partial_precision_standard": 0.945135,
+          "recall_standard": 0.536798,
+          "partial_f1_standard": 0.684709,
+          "judged_share_standard": 0.67786
+        }
+      }
+    },
+    {
+      "system": "LogMapLLM",
+      "submission_id": 944575,
+      "macro": {
+        "partial_precision_repaired": 0.928461,
+        "recall_repaired": 0.811518,
+        "partial_f1_repaired": 0.865361,
+        "judged_share_repaired": 0.547795,
+        "partial_precision_standard": 0.914416,
+        "recall_standard": 0.682796,
+        "partial_f1_standard": 0.776307,
+        "judged_share_standard": 0.609309
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.915172,
+          "recall_repaired": 0.855577,
+          "partial_f1_repaired": 0.884372,
+          "judged_share_repaired": 0.62635,
+          "partial_precision_standard": 0.901961,
+          "recall_standard": 0.783947,
+          "partial_f1_standard": 0.838824,
+          "judged_share_standard": 0.65493
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.961479,
+          "recall_repaired": 0.782445,
+          "partial_f1_repaired": 0.862772,
+          "judged_share_repaired": 0.448669,
+          "partial_precision_standard": 0.935255,
+          "recall_standard": 0.541593,
+          "partial_f1_standard": 0.685958,
+          "judged_share_standard": 0.565827
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.908731,
+          "recall_repaired": 0.796532,
+          "partial_f1_repaired": 0.84894,
+          "judged_share_repaired": 0.568366,
+          "partial_precision_standard": 0.906031,
+          "recall_standard": 0.722849,
+          "partial_f1_standard": 0.804139,
+          "judged_share_standard": 0.60717
+        }
+      }
+    },
+    {
+      "system": "LogMapBio-LLM",
+      "submission_id": 951726,
+      "macro": {
+        "partial_precision_repaired": 0.915928,
+        "recall_repaired": 0.826393,
+        "partial_f1_repaired": 0.866105,
+        "judged_share_repaired": 0.544856,
+        "partial_precision_standard": 0.903275,
+        "recall_standard": 0.710731,
+        "partial_f1_standard": 0.786148,
+        "judged_share_standard": 0.61085
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.896966,
+          "recall_repaired": 0.914894,
+          "partial_f1_repaired": 0.905841,
+          "judged_share_repaired": 0.622835,
+          "partial_precision_standard": 0.883628,
+          "recall_standard": 0.851567,
+          "partial_f1_standard": 0.867301,
+          "judged_share_standard": 0.656554
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.957154,
+          "recall_repaired": 0.74232,
+          "partial_f1_repaired": 0.836158,
+          "judged_share_repaired": 0.443528,
+          "partial_precision_standard": 0.935267,
+          "recall_standard": 0.528998,
+          "partial_f1_standard": 0.675772,
+          "judged_share_standard": 0.56611
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.893665,
+          "recall_repaired": 0.821965,
+          "partial_f1_repaired": 0.856317,
+          "judged_share_repaired": 0.568205,
+          "partial_precision_standard": 0.890929,
+          "recall_standard": 0.751627,
+          "partial_f1_standard": 0.815371,
+          "judged_share_standard": 0.609885
+        }
+      }
+    },
+    {
+      "system": "Matcha",
+      "submission_id": 951323,
+      "macro": {
+        "partial_precision_repaired": 0.973383,
+        "recall_repaired": 0.736211,
+        "partial_f1_repaired": 0.834141,
+        "judged_share_repaired": 0.560424,
+        "partial_precision_standard": 0.969329,
+        "recall_standard": 0.700485,
+        "partial_f1_standard": 0.807375,
+        "judged_share_standard": 0.644257
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.990787,
+          "recall_repaired": 0.901354,
+          "partial_f1_repaired": 0.943957,
+          "judged_share_repaired": 0.47863,
+          "partial_precision_standard": 0.991443,
+          "recall_standard": 0.891699,
+          "partial_f1_standard": 0.938929,
+          "judged_share_standard": 0.515763
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.977486,
+          "recall_repaired": 0.653292,
+          "partial_f1_repaired": 0.783164,
+          "judged_share_repaired": 0.465299,
+          "partial_precision_standard": 0.970851,
+          "recall_standard": 0.604862,
+          "partial_f1_standard": 0.745353,
+          "judged_share_standard": 0.641823
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.951876,
+          "recall_repaired": 0.653988,
+          "partial_f1_repaired": 0.775303,
+          "judged_share_repaired": 0.737345,
+          "partial_precision_standard": 0.945694,
+          "recall_standard": 0.604894,
+          "partial_f1_standard": 0.737842,
+          "judged_share_standard": 0.775186
+        }
+      }
+    },
+    {
+      "system": "GenOM",
+      "submission_id": 953833,
+      "macro": {
+        "partial_precision_repaired": 0.8551,
+        "recall_repaired": 0.653887,
+        "partial_f1_repaired": 0.730719,
+        "judged_share_repaired": 0.580793,
+        "partial_precision_standard": 0.849539,
+        "recall_standard": 0.616037,
+        "partial_f1_standard": 0.702192,
+        "judged_share_standard": 0.65116
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.809859,
+          "recall_repaired": 0.815603,
+          "partial_f1_repaired": 0.812721,
+          "judged_share_repaired": 0.468506,
+          "partial_precision_standard": 0.805014,
+          "recall_standard": 0.794393,
+          "partial_f1_standard": 0.799668,
+          "judged_share_standard": 0.510814
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.972858,
+          "recall_repaired": 0.719122,
+          "partial_f1_repaired": 0.826965,
+          "judged_share_repaired": 0.764591,
+          "partial_precision_standard": 0.961884,
+          "recall_standard": 0.657879,
+          "partial_f1_standard": 0.781353,
+          "judged_share_standard": 0.884135
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.782581,
+          "recall_repaired": 0.426936,
+          "partial_f1_repaired": 0.552472,
+          "judged_share_repaired": 0.509281,
+          "partial_precision_standard": 0.781719,
+          "recall_standard": 0.395839,
+          "partial_f1_standard": 0.525554,
+          "judged_share_standard": 0.558532
+        }
+      }
+    },
+    {
+      "system": "LogMap",
+      "submission_id": 949960,
+      "macro": {
+        "partial_precision_repaired": 0.834092,
+        "recall_repaired": 0.811942,
+        "partial_f1_repaired": 0.822386,
+        "judged_share_repaired": 0.479451,
+        "partial_precision_standard": 0.821969,
+        "recall_standard": 0.689835,
+        "partial_f1_standard": 0.746535,
+        "judged_share_standard": 0.545967
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.839851,
+          "recall_repaired": 0.87234,
+          "partial_f1_repaired": 0.855787,
+          "judged_share_repaired": 0.556669,
+          "partial_precision_standard": 0.828054,
+          "recall_standard": 0.804838,
+          "partial_f1_standard": 0.816281,
+          "judged_share_standard": 0.588353
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.803947,
+          "recall_repaired": 0.766144,
+          "partial_f1_repaired": 0.784591,
+          "judged_share_repaired": 0.361045,
+          "partial_precision_standard": 0.782942,
+          "recall_standard": 0.537786,
+          "partial_f1_standard": 0.637611,
+          "judged_share_standard": 0.486111
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.858476,
+          "recall_repaired": 0.797341,
+          "partial_f1_repaired": 0.82678,
+          "judged_share_repaired": 0.52064,
+          "partial_precision_standard": 0.85491,
+          "recall_standard": 0.726881,
+          "partial_f1_standard": 0.785714,
+          "judged_share_standard": 0.563438
+        }
+      }
+    },
+    {
+      "system": "mosaic",
+      "submission_id": 865608,
+      "macro": {
+        "partial_precision_repaired": 0.906708,
+        "recall_repaired": 0.563656,
+        "partial_f1_repaired": 0.694893,
+        "judged_share_repaired": 0.485431,
+        "partial_precision_standard": 0.899692,
+        "recall_standard": 0.508022,
+        "partial_f1_standard": 0.648852,
+        "judged_share_standard": 0.556989
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.967675,
+          "recall_repaired": 0.598324,
+          "partial_f1_repaired": 0.739442,
+          "judged_share_repaired": 0.66551,
+          "partial_precision_standard": 0.960463,
+          "recall_standard": 0.547554,
+          "partial_f1_standard": 0.697479,
+          "judged_share_standard": 0.68721
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.83121,
+          "recall_repaired": 0.490909,
+          "partial_f1_repaired": 0.617264,
+          "judged_share_repaired": 0.258365,
+          "partial_precision_standard": 0.820904,
+          "recall_standard": 0.4256,
+          "partial_f1_standard": 0.560571,
+          "judged_share_standard": 0.410102
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.921239,
+          "recall_repaired": 0.601734,
+          "partial_f1_repaired": 0.727972,
+          "judged_share_repaired": 0.532416,
+          "partial_precision_standard": 0.91771,
+          "recall_standard": 0.550912,
+          "partial_f1_standard": 0.688506,
+          "judged_share_standard": 0.573656
+        }
+      }
+    },
+    {
+      "system": "davidlopez",
+      "submission_id": 955662,
+      "macro": {
+        "partial_precision_repaired": 0.565125,
+        "recall_repaired": 0.953331,
+        "partial_f1_repaired": 0.705859,
+        "judged_share_repaired": 0.214317,
+        "partial_precision_standard": 0.557145,
+        "recall_standard": 0.923551,
+        "partial_f1_standard": 0.690597,
+        "judged_share_standard": 0.284977
+      },
+      "pairs": {
+        "NCIT-DOID": {
+          "partial_precision_repaired": 0.517134,
+          "recall_repaired": 0.96325,
+          "partial_f1_repaired": 0.672973,
+          "judged_share_repaired": 0.252645,
+          "partial_precision_standard": 0.502183,
+          "recall_standard": 0.948323,
+          "partial_f1_standard": 0.656643,
+          "judged_share_standard": 0.294445
+        },
+        "SNOMED-FMA": {
+          "partial_precision_repaired": 0.506724,
+          "recall_repaired": 0.968652,
+          "partial_f1_repaired": 0.665375,
+          "judged_share_repaired": 0.132215,
+          "partial_precision_standard": 0.496148,
+          "recall_standard": 0.924429,
+          "partial_f1_standard": 0.645729,
+          "judged_share_standard": 0.257823
+        },
+        "SNOMED-NCIT": {
+          "partial_precision_repaired": 0.671518,
+          "recall_repaired": 0.928092,
+          "partial_f1_repaired": 0.779228,
+          "judged_share_repaired": 0.25809,
+          "partial_precision_standard": 0.673102,
+          "recall_standard": 0.897901,
+          "partial_f1_standard": 0.769418,
+          "judged_share_standard": 0.302662
+        }
+      }
+    }
+  ]
+}

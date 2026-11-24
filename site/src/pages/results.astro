@@ -35,6 +35,20 @@ type Final = {
 const FINAL = path.join(ROOT, 'participant_results.json');
 const final: Final | null = fs.existsSync(FINAL) ? JSON.parse(fs.readFileSync(FINAL, 'utf8')) : null;
 
+// --- 2026: supplementary partial-reference scores (repo-root participant_results_partial.json) ---
+// Global alignment only: precision and F1 with the test reference treated as partial
+// (test-slice coverage), with the judged share beside them. They accompany the final
+// results and are rendered only with them; the frozen record itself is not changed.
+type PartialScores = Record<
+  | 'partial_precision_repaired' | 'recall_repaired' | 'partial_f1_repaired' | 'judged_share_repaired'
+  | 'partial_precision_standard' | 'recall_standard' | 'partial_f1_standard' | 'judged_share_standard',
+  number
+>;
+type PSys = { system: string; submission_id: number; macro: PartialScores; pairs: Record<string, PartialScores> };
+type Partial = { computed: string; systems: PSys[] };
+const PARTIAL = path.join(ROOT, 'participant_results_partial.json');
+const partial: Partial | null = final && fs.existsSync(PARTIAL) ? JSON.parse(fs.readFileSync(PARTIAL, 'utf8')) : null;
+
 // --- 2026: live participant results, from the CI-written CodaBench snapshot ---
 // Only while the CodaBench sync in .github/workflows/deploy.yml runs and no final file exists.
 const LIVE = path.join(ROOT, LIVE_RESULTS_REL);
@@ -85,6 +99,23 @@ const resultTabs = [
   return { ...t, rows, bestF1: best(2), bestMrr: best(3) };
 });
 const c3 = (x: Cell) => (x == null ? '' : x.toFixed(3));
+
+// Partial-reference table: the same tabs, and in each tab the row order of the table
+// above, so the two read across (the official ranking is the final one). Global systems
+// only. The best partial repaired F1 is highlighted, as the best repaired F1 is above.
+const PARTIAL_REFS = ['repaired', 'standard'] as const;
+const PARTIAL_COLS = ['Precision', 'Recall', 'F1', 'Judged'];
+const partialTabs = partial
+  ? resultTabs.map((t) => {
+      const rows = t.rows.flatMap((r) => {
+        const p = partial.systems.find((s) => s.system === r.system);
+        const m = p ? (t.key === 'macro' ? p.macro : p.pairs[t.key]) : null;
+        return m ? [{ system: r.system, m }] : [];
+      });
+      return { key: t.key, label: t.label, rows, bestF1: Math.max(...rows.map((r) => r.m.partial_f1_repaired)) };
+    })
+  : [];
+const pct1 = (x: number) => `${(100 * x).toFixed(1)}%`;
 
 // Coherence table rows: the global systems, in the Macro tab's order.
 const finalRows: GSys[] = gSystems.slice().sort((a, b) => b.macro.f1_repaired - a.macro.f1_repaired);
@@ -245,9 +276,9 @@ const tabYears = [...histYears.map((y) => y.year), 2026];
             <section aria-labelledby="systems-h" style="margin-top:1.6rem;">
               <p class="kicker">Track 1 · Subtracks 1 and 2</p>
               <h2 id="systems-h">Submitted systems</h2>
-              <div class="pair-tabs" role="tablist" aria-label="Macro average or ontology pair">
+              <div class="pair-tabs" role="tablist" aria-label="Macro average or ontology pair" data-sync="2026-view">
                 {resultTabs.map((t, ti) => (
-                  <button class="pair-tab" role="tab" id={`ptab-2026-${t.key}`}
+                  <button class="pair-tab" role="tab" id={`ptab-2026-${t.key}`} data-view={t.key}
                           data-panel={`pp-2026-${t.key}`} aria-controls={`pp-2026-${t.key}`}
                           aria-selected={ti === 0 ? 'true' : 'false'} tabindex={ti === 0 ? '0' : '-1'}>{t.label}</button>
                 ))}
@@ -296,6 +327,81 @@ const tabYears = [...histYears.map((y) => y.year), 2026];
                 A blank cell means not submitted. See <a href={withBase('/evaluation/')}>evaluation metrics</a>.
               </p>
             </section>
+
+            {partial && (
+              <section aria-labelledby="partial-h" style="margin-top:2.4rem;">
+                <p class="kicker">Track 1 · Subtrack 1 · Supplementary</p>
+                <h2 id="partial-h">Partial-reference results (test slice)</h2>
+                <p class="rt-sub">
+                  After the official exclusions (predictions matching a train or validation mapping and, for
+                  Repaired, a test mapping flagged <code>?</code>), the official precision counts every remaining
+                  prediction outside the scored test reference as wrong, including predictions about classes the
+                  test slice says nothing about. Here the test reference is treated as <strong>partial</strong>:
+                  a remaining prediction is <em>judged</em> only if its source or its target class occurs in the
+                  scored test reference, and precision is taken over the judged predictions alone.
+                  <strong>Recall is unchanged.</strong>
+                </p>
+                <div class="pair-tabs" role="tablist" aria-label="Partial-reference results: macro average or ontology pair" data-sync="2026-view">
+                  {partialTabs.map((t, ti) => (
+                    <button class="pair-tab" role="tab" id={`ptab-2026p-${t.key}`} data-view={t.key}
+                            data-panel={`pp-2026p-${t.key}`} aria-controls={`pp-2026p-${t.key}`}
+                            aria-selected={ti === 0 ? 'true' : 'false'} tabindex={ti === 0 ? '0' : '-1'}>{t.label}</button>
+                  ))}
+                </div>
+                {partialTabs.map((t, ti) => (
+                  <div class="pair-panel" id={`pp-2026p-${t.key}`} role="tabpanel" aria-labelledby={`ptab-2026p-${t.key}`} hidden={ti !== 0}>
+                    <div class="table-wrap">
+                      <table class="hist-table" aria-label={`2026 partial-reference results (test slice): ${t.label}`}>
+                        <colgroup></colgroup>
+                        <colgroup span="4"></colgroup>
+                        <colgroup span="4"></colgroup>
+                        <thead>
+                          <tr>
+                            <td></td>
+                            <th class="grp" colspan="4" scope="colgroup">Repaired</th>
+                            <th class="grp" colspan="4" scope="colgroup">Standard (unrepaired)</th>
+                          </tr>
+                          <tr>
+                            <th scope="col">System</th>
+                            {PARTIAL_REFS.flatMap(() => PARTIAL_COLS.map((c, ci) => (
+                              <th scope="col" class={ci === 0 ? 'grp' : undefined}>{c}</th>
+                            )))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {t.rows.map((r) => (
+                            <tr>
+                              <th scope="row">{r.system}</th>
+                              {PARTIAL_REFS.flatMap((ref) => [
+                                <td class="grp">{c3(r.m[`partial_precision_${ref}`])}</td>,
+                                <td>{c3(r.m[`recall_${ref}`])}</td>,
+                                <td>
+                                  {ref === 'repaired' && r.m.partial_f1_repaired === t.bestF1
+                                    ? <span class="best">{c3(r.m.partial_f1_repaired)}</span>
+                                    : c3(r.m[`partial_f1_${ref}`])}
+                                </td>,
+                                <td class="share">
+                                  <span class="share-meter" aria-hidden="true"><span style={`width:${pct1(r.m[`judged_share_${ref}`])}`}></span></span>{pct1(r.m[`judged_share_${ref}`])}
+                                </td>,
+                              ])}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
+                <p class="rt-note">
+                  <strong>Judged</strong> is, within a pair, the share of a system's remaining predictions that
+                  are judged, so that official precision = Judged × partial precision; the Macro tab shows the mean
+                  of the three shares. The lower the share, the more of a system's predictions go unassessed here,
+                  so read Precision and F1 beside it. Recall repeats the table above, and the rows and tabs follow
+                  it. These scores are supplementary and do not change the official ranking. Definition:
+                  <a href={withBase('/evaluation/#supplementary-partial-reference-scores')}>evaluation metrics</a>.
+                  Data: <a class="mono" href={withBase('/participant_results_partial.json')}>participant_results_partial.json</a>.
+                </p>
+              </section>
+            )}
 
             <section aria-labelledby="global-coherence" style="margin-top:2.4rem;">
               <p class="kicker">Track 1 · Subtrack 1</p>
@@ -356,9 +462,15 @@ const tabYears = [...histYears.map((y) => y.year), 2026];
             </section>
 
             <p style="font-size:0.85rem; color:var(--ink-3); max-width:76ch; margin-top:1.8rem;">
-              Final results, frozen on {longDay(final.frozen)}. All scores were computed by the organisers with the
+              Final results, frozen on {longDay(final.frozen)}. All {partial && 'official '}scores were computed by the organisers with the
               unmodified CodaBench scoring programs and reproduce the CodaBench leaderboards. Data:
               <a class="mono" href={withBase('/participant_results.json')}>participant_results.json</a>.
+              {partial && (
+                <>
+                  The partial-reference scores were computed by the organisers from the same submissions on
+                  {longDay(partial.computed)} and are not part of the frozen record.
+                </>
+              )}
             </p>
           </>
         )}
@@ -430,8 +542,11 @@ const tabYears = [...histYears.map((y) => y.year), 2026];
   // Year tabs + nested pair tabs. Roving tabindex + arrow-key support.
   function wireTablist(list: HTMLElement, onSelect: (tab: HTMLElement) => void) {
     const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'));
-    const select = (tab: HTMLElement, focus = true) => {
+    const mark = (tab: HTMLElement) => {
       tabs.forEach((t) => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
+    };
+    const select = (tab: HTMLElement, focus = true) => {
+      mark(tab);
       if (focus) tab.focus();
       onSelect(tab);
     };
@@ -446,6 +561,7 @@ const tabYears = [...histYears.map((y) => y.year), 2026];
         if (j >= 0) { e.preventDefault(); select(tabs[j]); }
       });
     });
+    return { tabs, mark };
   }
 
   // year-level
@@ -458,12 +574,27 @@ const tabYears = [...histYears.map((y) => y.year), 2026];
       });
     });
   }
-  // pair-level (one tablist per historical year)
-  document.querySelectorAll<HTMLElement>('.pair-tabs').forEach((list) => {
-    wireTablist(list, (tab) => {
-      const target = tab.getAttribute('data-panel');
-      const scope = list.closest('.year-panel');
-      scope?.querySelectorAll<HTMLElement>('.pair-panel').forEach((p) => { p.hidden = p.id !== target; });
+  // pair-level: each tablist shows the panel of its selected tab (one tablist per
+  // historical year; two in 2026). Tablists sharing a data-sync name switch together,
+  // so the 2026 official and partial-reference tables always show the same view.
+  const showPanel = (tabs: HTMLElement[], tab: HTMLElement) => {
+    tabs.forEach((t) => {
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = t !== tab;
     });
+  };
+  type Wired = { list: HTMLElement; tabs: HTMLElement[]; mark: (tab: HTMLElement) => void };
+  const pairLists: Wired[] = Array.from(document.querySelectorAll<HTMLElement>('.pair-tabs')).map((list): Wired => {
+    const wired = wireTablist(list, (tab) => {
+      showPanel(wired.tabs, tab);
+      const group = list.dataset.sync;
+      if (!group) return;
+      for (const other of pairLists) {
+        if (other.list === list || other.list.dataset.sync !== group) continue;
+        const twin = other.tabs.find((t) => t.dataset.view === tab.dataset.view);
+        if (twin) { other.mark(twin); showPanel(other.tabs, twin); }
+      }
+    });
+    return { list, ...wired };
   });
 </script>
